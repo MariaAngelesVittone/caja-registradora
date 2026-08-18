@@ -6,26 +6,58 @@ namespace KioscoApp
     {
         static void Main(string[] args)
         {
-            // 1. Constante con el nombre del comercio
             const string NombreComercio = "KIOSCO EL RECREO";
 
-            // 2. Pedir el nombre de quien atiende la caja
             Console.WriteLine($"=== {NombreComercio} ===");
             Console.Write("Nombre del cajero: ");
             string nombreCajero = Console.ReadLine();
 
-            // 3. Mostrar el saludo combinando ambos datos con interpolación ($)
-            Console.WriteLine($"Bienvenida, {nombreCajero}. Caja abierta.");
+            Console.WriteLine($"Bienvenida, {nombreCajero}. Caja abierta.\n");
 
-            Console.Write("Nombre del producto: ");
-            string nombreProducto = Console.ReadLine();
+            decimal totalVenta = 0;
+            int cantidadProductos = 0;
+            int opcion;
 
-            Console.Write("Precio del producto: ");
-            decimal precioProducto = Convert.ToDecimal(Console.ReadLine());
+            do
+            {
+                Console.WriteLine("¿Qué desea hacer?");
+                Console.WriteLine("1 - Cargar un producto");
+                Console.WriteLine("2 - Cerrar la venta");
+                Console.Write("Ingrese una opción: ");
 
-            Console.WriteLine($"Producto cargado: {nombreProducto} - {precioProducto}");
+                opcion = Convert.ToInt32(Console.ReadLine());
 
-            // Pausa para que la consola no se cierre de golpe
+                switch (opcion)
+                {
+                    case 1:
+                        Console.Write("Nombre del producto: ");
+                        string nombreProducto = Console.ReadLine();
+
+                        Console.Write("Precio del producto: ");
+                        decimal precioProducto = Convert.ToDecimal(Console.ReadLine());
+
+                        totalVenta += precioProducto;
+                        cantidadProductos++;
+
+                        Console.WriteLine($"Producto cargado: {nombreProducto} - ${precioProducto}\n");
+                        break;
+
+                    case 2:
+                        Console.WriteLine("\nCerrando la venta...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opción inválida. Por favor, ingrese 1 o 2.\n");
+                        break;
+                }
+
+            } while (opcion != 2);
+
+            Console.WriteLine("\n=== RESUMEN DE VENTA ===");
+            Console.WriteLine($"Cantidad de productos: {cantidadProductos}");
+            Console.WriteLine($"Total a pagar: ${totalVenta}");
+
+            
             Console.ReadKey();
         }
     }
