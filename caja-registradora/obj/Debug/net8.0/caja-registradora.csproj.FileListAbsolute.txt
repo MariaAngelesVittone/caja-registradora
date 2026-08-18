@@ -1,0 +1,15 @@
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\bin\Debug\net8.0\caja-registradora.exe
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\bin\Debug\net8.0\caja-registradora.deps.json
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\bin\Debug\net8.0\caja-registradora.runtimeconfig.json
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\bin\Debug\net8.0\caja-registradora.dll
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\bin\Debug\net8.0\caja-registradora.pdb
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.AssemblyInfoInputs.cache
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.AssemblyInfo.cs
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.csproj.CoreCompileInputs.cache
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.sourcelink.json
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.dll
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\refint\caja-registradora.dll
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.pdb
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\caja-registradora.genruntimeconfig.cache
+C:\Users\angel\OneDrive\Documentos\ClasesPW2026\caja-registradora\obj\Debug\net8.0\ref\caja-registradora.dll
