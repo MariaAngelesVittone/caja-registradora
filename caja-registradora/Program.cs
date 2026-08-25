@@ -75,7 +75,6 @@ namespace KioscoApp
             int medioPago;
             bool pagoValido = false;
             decimal ajusteMedioPago = 0m;
-            string detallePago = "";
 
             do
             {
@@ -91,17 +90,14 @@ namespace KioscoApp
                 {
                     case 1:
                         ajusteMedioPago = totalParcial * -0.10m; 
-                        detallePago = "Efectivo (10% descuento)";
                         pagoValido = true;
                         break;
                     case 2:
                         ajusteMedioPago = 0m; 
-                        detallePago = "Débito (Sin cambios)";
                         pagoValido = true;
                         break;
                     case 3:
-                        ajusteMedioPago = totalParcial * 0.15m;
-                        detallePago = "Crédito (15% recargo)";
+                        ajusteMedioPago = totalParcial * 0.15m; 
                         pagoValido = true;
                         break;
                     default:
@@ -110,27 +106,38 @@ namespace KioscoApp
                 }
             } while (!pagoValido);
 
-            decimal totalFinal = totalParcial + ajusteMedioPago;
+            string lineaGuiones = "";
+            for (int i = 0; i < 30; i++)
+            {
+                lineaGuiones += "-";
+            }
 
-            Console.WriteLine("\n=== RESUMEN DE VENTA ===");
-            Console.WriteLine($"Cantidad de productos: {cantidadProductos}");
-            Console.WriteLine($"Subtotal: ${subtotal}");
-            Console.WriteLine($"Descuento por volumen ({porcentajeAplicado * 100}%): -${montoDescuento}");
+            decimal totalDescuento = montoDescuento;
+            decimal totalRecargo = 0m;
 
             if (ajusteMedioPago < 0)
             {
-                Console.WriteLine($"Medio de pago: {detallePago}: -${Math.Abs(ajusteMedioPago)}");
+                totalDescuento += Math.Abs(ajusteMedioPago);
             }
             else if (ajusteMedioPago > 0)
             {
-                Console.WriteLine($"Medio de pago: {detallePago}: +${ajusteMedioPago}");
-            }
-            else
-            {
-                Console.WriteLine($"Medio de pago: {detallePago}: $0");
+                totalRecargo += ajusteMedioPago;
             }
 
-            Console.WriteLine($"Total final a pagar: ${totalFinal}");
+            decimal totalFinal = totalParcial + ajusteMedioPago;
+
+            Console.WriteLine();
+            Console.WriteLine($"{lineaGuiones}");
+            Console.WriteLine($"       {NombreComercio}");
+            Console.WriteLine($"{lineaGuiones}");
+            Console.WriteLine($"Cajero: {nombreCajero}");
+            Console.WriteLine($"Productos: {cantidadProductos}");
+            Console.WriteLine($"Subtotal: {subtotal}");
+            Console.WriteLine($"Descuento: {totalDescuento}");
+            Console.WriteLine($"Recargo: {totalRecargo}");
+            Console.WriteLine($"{lineaGuiones}");
+            Console.WriteLine($"TOTAL: {totalFinal}");
+            Console.WriteLine($"{lineaGuiones}");
 
             Console.ReadKey();
         }
