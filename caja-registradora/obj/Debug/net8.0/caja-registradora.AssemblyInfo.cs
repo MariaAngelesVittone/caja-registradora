@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("caja-registradora")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ea98cba69446132568e5756651091e7b7885ee81")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc4e68a4efeae3199e35ac8eb62fa45b86be82b3")]
 [assembly: System.Reflection.AssemblyProductAttribute("caja-registradora")]
 [assembly: System.Reflection.AssemblyTitleAttribute("caja-registradora")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

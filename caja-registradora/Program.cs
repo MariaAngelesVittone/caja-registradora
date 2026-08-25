@@ -6,6 +6,11 @@ namespace KioscoApp
     {
         static void Main(string[] args)
         {
+            const decimal UmbralDescuentoAlto = 50000m;
+            const decimal PorcentajeDescuentoAlto = 0.10m;
+
+            const decimal UmbralDescuentoMedio = 20000m;
+            const decimal PorcentajeDescuentoMedio = 0.05m; 
             const string NombreComercio = "KIOSCO EL RECREO";
 
             Console.WriteLine($"=== {NombreComercio} ===");
@@ -14,7 +19,7 @@ namespace KioscoApp
 
             Console.WriteLine($"Bienvenida, {nombreCajero}. Caja abierta.\n");
 
-            decimal totalVenta = 0;
+            decimal subtotal = 0;
             int cantidadProductos = 0;
             int opcion;
 
@@ -36,7 +41,7 @@ namespace KioscoApp
                         Console.Write("Precio del producto: ");
                         decimal precioProducto = Convert.ToDecimal(Console.ReadLine());
 
-                        totalVenta += precioProducto;
+                        subtotal += precioProducto;
                         cantidadProductos++;
 
                         Console.WriteLine($"Producto cargado: {nombreProducto} - ${precioProducto}\n");
@@ -53,11 +58,30 @@ namespace KioscoApp
 
             } while (opcion != 2);
 
+            decimal porcentajeAplicado = 0m;
+
+            if (subtotal > UmbralDescuentoAlto)
+            {
+                porcentajeAplicado = PorcentajeDescuentoAlto;
+            }
+            else if (subtotal > UmbralDescuentoMedio)
+            {
+                porcentajeAplicado = PorcentajeDescuentoMedio;
+            }
+            else
+            {
+                porcentajeAplicado = 0m; 
+            }
+
+            decimal montoDescuento = subtotal * porcentajeAplicado;
+            decimal totalFinal = subtotal - montoDescuento;
+
             Console.WriteLine("\n=== RESUMEN DE VENTA ===");
             Console.WriteLine($"Cantidad de productos: {cantidadProductos}");
-            Console.WriteLine($"Total a pagar: ${totalVenta}");
+            Console.WriteLine($"Subtotal: ${subtotal}");
+            Console.WriteLine($"Descuento aplicado ({porcentajeAplicado * 100}%): -${montoDescuento}");
+            Console.WriteLine($"Total final ha pagar: ${totalFinal}");
 
-            
             Console.ReadKey();
         }
     }
